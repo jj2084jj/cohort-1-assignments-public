@@ -67,7 +67,12 @@ export default function Liquidity() {
       await tx.wait();
       window.dispatchEvent(new Event("tx:updated"));
     } catch (e: unknown) {
-      const message = (e as any)?.shortMessage || (e instanceof Error ? e.message : "유동성 추가 실패");
+      const message =
+        typeof e === "object" && e !== null && "shortMessage" in e
+          ? (e as { shortMessage?: string }).shortMessage || "유동성 추가 실패"
+          : e instanceof Error
+          ? e.message
+          : "유동성 추가 실패";
       setError(message);
     } finally {
       setBusy(false);
